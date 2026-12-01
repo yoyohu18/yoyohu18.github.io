@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jinghan Hu — Model-Based Control, Estimation and Legged Locomotion</title>
+<meta name="description" content="Jinghan Hu — M.Sc. in Mechanical Engineering at Nanyang Technological University. Nonlinear MPC and moving-horizon estimation for quadrotors with changing payloads, and model-based and learning-based locomotion for the Unitree Go2.">
+<meta property="og:title" content="Jinghan Hu">
+<meta property="og:description" content="Nonlinear MPC, moving-horizon estimation, and quadruped locomotion from MPC/WBC to sim-to-real motion imitation.">
+<meta property="og:type" content="profile">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🛸</text></svg>">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="#top">Jinghan Hu</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#publications">Publications</a>
+      <a href="#skills">Skills</a>
+      <a class="nav-cv" href="cv.html">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ══ HERO ══ -->
+  <section class="hero" id="top">
+    <div class="portrait">
+      <!-- Replace profile.jpg with your own photo (square, ≥600×600). -->
+      <img src="profile.jpg" alt="Portrait of Jinghan Hu"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="portrait-fallback" style="display:none">JH</div>
+    </div>
+
+    <div class="hero-text">
+      <h1>Jinghan Hu <span class="cn">胡靖涵</span></h1>
+      <p class="role">M.Sc. in Mechanical Engineering, Nanyang Technological University</p>
+      <p class="meta">
+        <a href="mailto:JINGHAN002@e.ntu.edu.sg">JINGHAN002@e.ntu.edu.sg</a>
+        <span class="dot">·</span>
+        <span>Singapore</span>
+      </p>
+      <p class="links">
+        <a class="btn" href="cv.html">CV</a>
+        <a class="btn" href="cv.pdf">PDF</a>
+        <a class="btn" href="https://github.com/yoyohu18">GitHub</a>
+        <a class="btn" href="https://doi.org/10.25236/IJNDES.2024.080407">Publication</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT ══ -->
+  <section id="about" class="about">
+    <h2 class="lede">When the model changes mid-flight, the controller should find out and adapt —
+      not just reject the error.</h2>
+    <p>
+      I work on <strong>model-based control and estimation</strong> for robots whose own dynamics
+      shift while they are running. My thesis is a grasp-and-release pipeline for a quadrotor
+      carrying an unknown payload: a reduced moving-horizon estimator identifies the payload mass
+      from motor speeds and odometry alone, the NMPC updates its model from that estimate, and the
+      model only goes back to "unloaded" once the estimate confirms the payload has actually left.
+    </p>
+    <p>
+      On the legged side I work on the Unitree Go2 from both directions: a model-based
+      <strong>MPC + whole-body control</strong> stack, and learning-based
+      <strong>motion imitation</strong> of real dog motion capture, taken through cross-simulator
+      checks to a first trial on the real robot.
+    </p>
+    <p>
+      I care about claims that survive an honest experiment. I write acceptance criteria down
+      before training or flying, and keep to them when the results disappoint. That is how I ended
+      up <strong>dropping two of my own thesis contributions</strong> (a learned weighting scheme and
+      event-triggered weight scheduling) once ablations showed the benefit came from the baseline
+      choice, and how I traced a sim-to-sim gap to an unconverged physics step instead of tuning
+      around it.
+    </p>
+    <ul class="tags">
+      <li>Nonlinear MPC</li>
+      <li>Moving-Horizon Estimation</li>
+      <li>Aerial Manipulation</li>
+      <li>acados / CasADi</li>
+      <li>ROS 2 &amp; PX4</li>
+      <li>Legged Locomotion</li>
+      <li>MPC + WBC</li>
+      <li>Sim-to-Real RL</li>
+    </ul>
+  </section>
+
+  <!-- ══ 01 EDUCATION ══ -->
+  <section id="education">
+    <h2 class="sec"><span class="num">01</span>Education</h2>
+
+    <article class="entry">
+      <div class="entry-head">
+        <h3>Nanyang Technological University <span class="loc">Singapore</span></h3>
+        <span class="when">Aug. 2025 — Jan. 2027 (expected)</span>
+      </div>
+      <p class="sub">M.Sc. in Mechanical Engineering · Robotics Research Centre · GPA 4.2 / 5.0</p>
+      <p>Dissertation: <em>Nonlinear Model Predictive Control of Quadrotors under Abrupt Payload
+        Changes with Reduced Moving-Horizon Mass Estimation</em>. Advisor: Erkan Kayacan.</p>
+    </article>
+
+    <article class="entry">
+      <div class="entry-head">
+        <h3>Huazhong Agricultural University <span class="loc">Wuhan, China</span></h3>
+        <span class="when">Sep. 2020 — Jun. 2024</span>
+      </div>
+      <p class="sub">B.Eng. in Mechatronic Engineering &amp; B.Mgmt. in Marketing (double degree)</p>
+      <p>GPA 3.40 / 4.0 in Mechatronic Engineering; 3.55 / 4.0 in Marketing. Top 20% of the major.
+        University-level Merit Student, 2023.</p>
+    </article>
+  </section>
+
+  <!-- ══ 02 PROJECTS ══ -->
+  <section id="projects">
+    <h2 class="sec"><span class="num">02</span>Research &amp; Projects</h2>
+
+    <article class="entry">
+      <div class="entry-head">
+        <h3>Quadrotor Grasp-and-Release under Unknown Payloads: Reduced MHE + NMPC
+          <a class="repo" href="https://github.com/yoyohu18/MHE_NMPC">repo ↗</a></h3>
+        <span class="when">Aug. 2025 — Present</span>
+      </div>
+      <p class="sub">Master's thesis · NTU RRC · acados · CasADi · ROS 2 · PX4 SITL · Gazebo Harmonic</p>
+      <ul>
+        <li><strong>Problem.</strong> A quadrotor picks up and releases a payload of unknown mass,
+          using only motor speeds and odometry, and has to keep tracking through the abrupt mass
+          steps.</li>
+        <li><strong>Reduced estimator.</strong> The moving-horizon estimator identifies mass from the
+          translational channel only; inertia is computed from the previous mass estimate instead of
+          being estimated inside the window. An earlier coupled design biased and diverged with these
+          measurements, so I took it out.</li>
+        <li><strong>Controller.</strong> An acados NMPC (about 5&nbsp;ms per solve) updates its
+          translational model from the MHE estimate, adds an L1-adaptive residual force, and sends
+          collective thrust and body rates to the PX4 rate loop.</li>
+        <li><strong>Release lifecycle.</strong> The controller switches back to the unloaded model
+          only after the estimate confirms release. In a formal PX4 SITL + Gazebo campaign of 120
+          flights, all 118 valid flights completed, with zero premature model resets across 47
+          delayed-gripper-release flights.</li>
+        <li><strong>Evidence over intuition.</strong> A 24-trial three-arm ablation resolved a
+          threshold confound: settle time was indistinguishable across arms while trigger rate
+          differed. A cross-entropy-method learned weighting made the closed loop unstable, and
+          event-triggered weight scheduling turned out to matter little, so neither is claimed as a
+          contribution.</li>
+        <li><strong>Simulation and engineering.</strong> Built the ROS&nbsp;2 + PX4 SITL + Gazebo
+          stack with a C++ gz-sim mass-changer plugin and a DetachableJoint magnetic gripper,
+          documented a Gazebo inertia-update bug (gz-sim #2733), and fixed a thrust-normalisation
+          flaw. Real-hardware work on a Holybro X500 v2 is under way.</li>
+      </ul>
+    </article>
+
+    <article class="entry">
+      <div class="entry-head">
+        <h3>Go2 Locomotion Control Stack: MPC + WBC and Residual RL
+          <a class="repo" href="https://github.com/yoyohu18/quadruped_control">repo ↗</a></h3>
+        <span class="when">Aug. 2026 — Present</span>
+      </div>
+      <p class="sub">Unitree Go2 · Pinocchio · MuJoCo · Isaac Lab · PPO</p>
+      <ul>
+        <li>Floating-base dynamics in Pinocchio, with the mass matrix and contact Jacobian checked by
+          numerical-differentiation and energy tests; ESKF state estimation fusing leg odometry with
+          the IMU.</li>
+        <li>Convex MPC over a single-rigid-body model optimises contact forces 10 steps ahead under
+          friction-cone and normal-force bounds, designed for 50&nbsp;Hz (2.24&nbsp;ms per solve). A
+          whole-body controller tracks those forces and outputs joint torques for a 1&nbsp;kHz loop;
+          MPC + WBC run closed-loop in MuJoCo.</li>
+        <li>Residual RL in Isaac Lab: PPO learns joint-angle residuals on top of an analytic gait.
+          Against a matched pure-RL baseline, speed-tracking RMS dropped from 0.189 to
+          0.162&nbsp;m/s, cost of transport from 0.664 to 0.457, and iterations to reach return 30
+          from 287 to 125.</li>
+      </ul>
+    </article>
+
+    <article class="entry">
+      <div class="entry-head">
+        <h3>Go2 Dog-Motion Imitation and Sim-to-Real (SuperMimic)
+          <a class="repo" href="https://github.com/yoyohu18/Supermimic-sim2real">repo ↗</a></h3>
+        <span class="when">Oct. 2026 — Present</span>
+      </div>
+      <p class="sub">Unitree Go2 · Isaac Lab · MuJoCo · C++ / ONNX</p>
+      <ul>
+        <li>Built on the open-source trackerlab-supermimic framework (differentiable world model +
+          policy optimisation) and Kine2Go retargeted dog motion capture. My part: reward design,
+          diagnosis, delay modelling, cross-simulator evaluation and deployment code.</li>
+        <li><strong>Reward.</strong> The original reward gave zero gradient to the calf joints, so
+          the hind feet dragged. Three single-change iterations cut hind-foot slip from 8.36&nbsp;m
+          to 2.15&nbsp;m; PPO failed the same way under the original reward and not under the fixed
+          one, so the problem was the reward, not the algorithm. 52 robustness runs, no falls.</li>
+        <li><strong>Diagnosis.</strong> Found a replay-buffer bug that zeroed actions at episode
+          end; the fix cut lateral error to 0.57× across three paired seeds. Traced the
+          Isaac–MuJoCo gap through parameter swaps, open-loop replay and a step-size sweep to an
+          unconverged 5&nbsp;ms physics step in Isaac.</li>
+        <li><strong>Delay.</strong> The world model had no delay input, so randomising delay could
+          not work. With delay added as an input and randomised over 0–20&nbsp;ms, all 5 seeds pass
+          MuJoCo acceptance at 0–15&nbsp;ms; at a fixed 20&nbsp;ms none meet the pre-registered calf
+          margin.</li>
+        <li><strong>Deployment.</strong> A 500&nbsp;Hz C++ controller (50&nbsp;Hz policy) with a
+          watchdog and joint-order checks; ONNX outputs verified on the robot computer (max error
+          1.9e-6), 1.2&nbsp;ms inference with 4 threads. An interim policy has completed a trial run
+          of the full motion on the real Go2; the final candidate will be picked by a frozen blind
+          evaluation.</li>
+      </ul>
+    </article>
+
+    <article class="entry">
+      <div class="entry-head">
+        <h3>Go2 Vertical Foot-Force Estimation
+          <a class="repo" href="https://github.com/yoyohu18/force-estimation">repo ↗</a></h3>
+        <span class="when">Aug. 2026 — Present</span>
+      </div>
+      <p class="sub">PyTorch · time-series models</p>
+      <ul>
+        <li>Regressed normalised vertical foot force from 0.4&nbsp;s windows of joint and body
+          states (about 47k frames), with a data pipeline that keeps whole recordings out of
+          training and avoids normalisation leakage.</li>
+        <li>Compared a ridge-regression baseline with MLP, LSTM, GRU, TCN, Transformer and k-NN over
+          three seeds each: TCN reached validation MSE 0.0043 ± 0.0004 (R² = 0.69) versus 0.0095
+          for 30-NN. Diagnosed about 26% underestimation of impact peaks and a positive bias in
+          swing.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ══ 03 EXPERIENCE ══ -->
+  <section id="experience">
+    <h2 class="sec"><span class="num">03</span>Experience</h2>
+
+    <article class="entry">
+      <div class="entry-head">
+        <h3>Assistant Engineer <span class="loc">Wuhan Hangda Aero Science &amp; Technology</span></h3>
+        <span class="when">Apr. 2025 — May 2025</span>
+      </div>
+      <p class="sub">Electro-mechanical &amp; Avionics Department · Wuhan</p>
+      <ul>
+        <li><strong>Reliability.</strong> Performed precision inspection and fault diagnosis on
+          avionics control electronics; contributed to root-cause analysis reports and functional
+          testing after component replacement.</li>
+        <li><strong>Standardisation.</strong> Established a standardised retrieval system for
+          departmental maintenance documentation, improving team efficiency on complex fault
+          cases.</li>
+      </ul>
+    </article>
+
+    <article class="entry">
+      <div class="entry-head">
+        <h3>Mechanical Engineer Assistant
+          <span class="loc">Wuhan Rentian Packaging Automation</span></h3>
+        <span class="when">Mar. 2024 — Apr. 2024</span>
+      </div>
+      <p class="sub">Wuhan</p>
+      <ul>
+        <li><strong>Commissioning.</strong> Took part in assembling and commissioning a ZF-15 case
+          sealer and a ZXQZL-100K packaging machine on site, adjusting the assembly process from test
+          feedback.</li>
+        <li><strong>Component selection.</strong> Assisted with component selection for the
+          automated packing line.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ══ 04 PUBLICATIONS ══ -->
+  <section id="publications">
+    <h2 class="sec"><span class="num">04</span>Publications &amp; Awards</h2>
+
+    <article class="entry pub">
+      <p class="pub-title">AnyviewMeter: Adapting Robotic Reward Models with Camera Geometry and
+        Multi-View Attention</p>
+      <p class="sub">Yuang Tu, Runjia Tan, Yujie Yan, <strong>Jinghan Hu</strong>, Chen Lv.
+        <em>arXiv preprint</em> arXiv:2609.20106, 2026. Submitted to ICRA 2027.</p>
+      <p><a href="https://arxiv.org/abs/2609.20106">arXiv:2609.20106 ↗</a></p>
+    </article>
+
+    <article class="entry pub">
+      <p class="pub-title">Optimal Control of Agricultural Product Supply Chain Distribution
+        Inventory under E-commerce Model</p>
+      <p class="sub">Jinghan Hu (sole author). <em>International Journal of New Developments in
+        Engineering and Society</em>, 2024, 8(4): 50–61.</p>
+      <p>Built a state-space model of a two-echelon dual-channel supply chain with nonlinear
+        inventory and order constraints; designed a discrete-time LQR controller and a
+        Kalman-filter-based disturbance observer for delayed demand states, verifying convergence
+        and stability in MATLAB.</p>
+      <p><a href="https://doi.org/10.25236/IJNDES.2024.080407">10.25236/IJNDES.2024.080407 ↗</a></p>
+    </article>
+
+    <article class="entry">
+      <div class="entry-head">
+        <h3>Merit Student (university level)</h3>
+        <span class="when">2023</span>
+      </div>
+      <p class="sub">Huazhong Agricultural University</p>
+    </article>
+  </section>
+
+  <!-- ══ 05 SKILLS ══ -->
+  <section id="skills">
+    <h2 class="sec"><span class="num">05</span>Skills</h2>
+
+    <div class="skills">
+      <div class="skill">
+        <h3>Control &amp; Estimation</h3>
+        <p>Nonlinear MPC · Moving-horizon estimation · L1 adaptive augmentation · Convex MPC ·
+          Whole-body control · ESKF / Kalman filtering · LQR</p>
+      </div>
+      <div class="skill">
+        <h3>Solvers &amp; Frameworks</h3>
+        <p>acados · CasADi + IPOPT · Pinocchio — taking optimal-control formulations down to
+          real-time solve rates</p>
+      </div>
+      <div class="skill">
+        <h3>Learning</h3>
+        <p>PPO · residual RL · world-model policy optimisation (SuperMimic) · domain randomisation
+          and delay modelling · PyTorch · ONNX deployment</p>
+      </div>
+      <div class="skill">
+        <h3>Experiments &amp; Analysis</h3>
+        <p>Pre-registered acceptance criteria · Ablation studies · Paired comparisons across seeds ·
+          Batch simulation pipelines and result aggregation</p>
+      </div>
+      <div class="skill">
+        <h3>Robotics &amp; Simulation</h3>
+        <p>ROS&nbsp;2 (rclpy) · PX4 SITL / MAVROS / MAVLink · Gazebo gz-sim, including custom
+          system-plugin development · Isaac Lab · MuJoCo · URDF/SDF · MATLAB · SolidWorks</p>
+      </div>
+      <div class="skill">
+        <h3>Programming &amp; Tools</h3>
+        <p>Python (NumPy/SciPy, data analysis, experiment pipelines) · C/C++ (robot controllers,
+          gz-sim plugins) · Shell · Git · LaTeX</p>
+      </div>
+      <div class="skill">
+        <h3>Languages</h3>
+        <p>Chinese (native) · English (IELTS 6.5, CET-6 505) — full working proficiency in technical
+          and academic writing</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© <span id="year">2026</span> Jinghan Hu · Singapore</p>
+  <p class="foot-note">Nonlinear MPC, moving-horizon estimation, and legged locomotion.</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Highlight the nav link for the section currently in view.
+  const links = [...document.querySelectorAll('.nav nav a[href^="#"]')];
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const a = map.get(e.target.id);
+      if (a) a.classList.toggle('active', e.isIntersecting);
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  map.forEach((_, id) => {
+    const el = document.getElementById(id);
+    if (el) obs.observe(el);
+  });
+</script>
+
+</body>
+</html>

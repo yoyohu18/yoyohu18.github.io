@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jinghan Hu — Curriculum Vitae</title>
+<style>
+  :root { --ink:#1a1a18; --soft:#44443e; --dim:#6d6d64; --rule:#c9c9c1; --head:#1F3D7A; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto; max-width: 800px; padding: 2.4rem 1.6rem 3rem;
+    background: #fff; color: var(--ink);
+    font: 10.6pt/1.5 "Calibri", -apple-system, "Segoe UI", "PingFang SC", sans-serif;
+  }
+  a { color: #1F5CA8; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .name { text-align: center; font-size: 21pt; font-weight: 700; color: var(--head); margin: 0; letter-spacing: .01em; }
+  .contact { text-align: center; font-size: 9.5pt; color: #1F5CA8; margin: .3rem 0 1.3rem; }
+  .contact span { margin: 0 .55rem; }
+
+  h2 {
+    font-size: 12pt; font-weight: 700; color: var(--head);
+    border-bottom: 1px solid var(--head);
+    margin: 1.25rem 0 .5rem; padding-bottom: .12rem;
+  }
+
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .org  { font-weight: 700; }
+  .date { font-size: 9.5pt; color: var(--soft); white-space: nowrap; }
+  .sub  { font-style: italic; color: var(--soft); }
+
+  ul { margin: .25rem 0 .5rem; padding-left: 1.05rem; }
+  li { margin-bottom: .22rem; color: var(--soft); }
+  li::marker { color: var(--dim); }
+  li b { color: var(--ink); }
+
+  .print-hint {
+    max-width: 800px; margin: 0 auto 1rem; padding: .55rem .8rem;
+    background: #f4f6fb; border: 1px solid #d6ddef; border-radius: 6px;
+    font-size: 9.5pt; color: #40506e; text-align: center;
+  }
+
+  @media print {
+    @page { size: A4; margin: 13mm 14mm; }
+    body { padding: 0; max-width: none; font-size: 9.9pt; }
+    .print-hint { display: none; }
+    h2 { break-after: avoid; }
+    li, .row { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<p class="print-hint">Printing this page (Ctrl&nbsp;+&nbsp;P → Save as PDF) produces the PDF version.
+  <a href="index.html">← Back to homepage</a></p>
+
+<h1 class="name">HU JINGHAN</h1>
+<p class="contact">
+  <span><a href="mailto:JINGHAN002@e.ntu.edu.sg">JINGHAN002@e.ntu.edu.sg</a></span>|
+  <span><a href="https://github.com/yoyohu18">github.com/yoyohu18</a></span>|
+  <span>Singapore</span>
+</p>
+
+<h2>Education</h2>
+
+<div class="row">
+  <span class="org">Nanyang Technological University (NTU)</span>
+  <span class="date">08/2025 – 01/2027 (expected)</span>
+</div>
+<div class="row"><span class="sub">M.Sc. in Mechanical Engineering, Robotics Research Centre</span><span class="date">Singapore</span></div>
+<ul>
+  <li>GPA: 4.2/5.0</li>
+  <li>Dissertation: Nonlinear Model Predictive Control of Quadrotors under Abrupt Payload Changes with
+    Reduced Moving-Horizon Mass Estimation (advisor: Erkan Kayacan)</li>
+</ul>
+
+<div class="row">
+  <span class="org">Huazhong Agricultural University (HZAU)</span>
+  <span class="date">09/2020 – 06/2024</span>
+</div>
+<div class="row"><span class="sub">B.Eng. in Mechatronic Engineering &amp; B.Mgmt. in Marketing (double degree)</span><span class="date">Wuhan, China</span></div>
+<ul>
+  <li>GPA: Mechatronic Engineering 3.40/4.0; Marketing 3.55/4.0; top 20% of the major</li>
+  <li>Award: University-level Merit Student, 2023</li>
+</ul>
+
+<h2>Research Projects</h2>
+
+<div class="row">
+  <span class="org">Master's Thesis — Quadrotor Grasp-and-Release under Unknown Payloads: Reduced MHE + NMPC</span>
+  <span class="date">08/2025 – Present</span>
+</div>
+<ul>
+  <li><b>Reduced estimator:</b> Moving-horizon estimator identifies payload mass from the
+    translational channel only, using motor speeds and odometry; inertia is computed from the previous
+    mass estimate rather than estimated in the window, after a coupled design biased and diverged</li>
+  <li><b>Controller:</b> acados NMPC (about 5 ms per solve) updates its translational model from the
+    MHE estimate, adds an L1-adaptive residual force, and sends collective thrust and body rates to the
+    PX4 rate loop</li>
+  <li><b>Release lifecycle:</b> The model resets to unloaded only after the estimate confirms release;
+    in a 120-flight PX4 SITL + Gazebo campaign all 118 valid flights completed, with zero premature
+    resets across 47 delayed-gripper-release flights</li>
+  <li><b>Evidence over intuition:</b> A 24-trial three-arm ablation resolved a threshold confound;
+    a CEM-learned weighting destabilised the closed loop and event-triggered weight scheduling had
+    little effect, so neither is claimed as a contribution</li>
+  <li><b>Simulation &amp; engineering:</b> Built the ROS 2 + PX4 SITL + Gazebo stack with a C++ gz-sim
+    mass-changer plugin and a DetachableJoint magnetic gripper; documented a Gazebo inertia-update bug
+    (gz-sim #2733); real-hardware work on a Holybro X500 v2 under way.
+    Repository: <a href="https://github.com/yoyohu18/MHE_NMPC">github.com/yoyohu18/MHE_NMPC</a></li>
+</ul>
+
+<div class="row">
+  <span class="org">Go2 Locomotion Control Stack: MPC + WBC and Residual RL</span>
+  <span class="date">08/2026 – Present</span>
+</div>
+<ul>
+  <li><b>Model-based stack:</b> Pinocchio floating-base dynamics checked with numerical and energy tests;
+    convex MPC optimises 10-step contact forces under friction-cone and normal-force bounds at 50 Hz
+    (2.24 ms per solve); WBC tracks the forces and outputs joint torques for a 1 kHz loop, closed-loop
+    in MuJoCo</li>
+  <li><b>Residual RL:</b> PPO in Isaac Lab learns joint-angle residuals on an analytic gait; versus a
+    matched pure-RL baseline, speed RMS 0.189 → 0.162 m/s, cost of transport 0.664 → 0.457,
+    iterations to return 30: 287 → 125.
+    Repository: <a href="https://github.com/yoyohu18/quadruped_control">github.com/yoyohu18/quadruped_control</a></li>
+</ul>
+
+<div class="row">
+  <span class="org">Go2 Dog-Motion Imitation and Sim-to-Real (SuperMimic)</span>
+  <span class="date">10/2026 – Present</span>
+</div>
+<ul>
+  <li><b>Scope:</b> Built on the open-source trackerlab-supermimic framework and Kine2Go dog motion
+    capture; my part is reward design, diagnosis, delay modelling, cross-simulator evaluation and
+    deployment code</li>
+  <li><b>Reward &amp; diagnosis:</b> Fixed a reward with zero calf gradient (hind-foot slip
+    8.36 → 2.15 m; PPO comparison confirmed a reward, not algorithm, problem; 52 robustness runs, no
+    falls); fixed a replay-buffer bug (lateral error 0.57×); traced the Isaac–MuJoCo gap to an
+    unconverged 5 ms physics step</li>
+  <li><b>Delay &amp; deployment:</b> Added delay as a world-model input; all 5 seeds pass MuJoCo
+    acceptance at 0–15 ms. Wrote a 500 Hz C++ controller with watchdog (ONNX error 1.9e-6, 1.2 ms
+    inference); an interim policy completed a trial run of the full motion on the real Go2.
+    Repository: <a href="https://github.com/yoyohu18/Supermimic-sim2real">github.com/yoyohu18/Supermimic-sim2real</a></li>
+</ul>
+
+<div class="row">
+  <span class="org">Go2 Vertical Foot-Force Estimation</span>
+  <span class="date">08/2026 – Present</span>
+</div>
+<ul>
+  <li>Compared ridge regression, MLP, LSTM, GRU, TCN, Transformer and k-NN on 0.4 s windows over three
+    seeds with whole recordings held out; TCN validation MSE 0.0043 ± 0.0004 (R² = 0.69) versus
+    0.0095 for 30-NN; diagnosed about 26% impact-peak underestimation.
+    Repository: <a href="https://github.com/yoyohu18/force-estimation">github.com/yoyohu18/force-estimation</a></li>
+</ul>
+
+<h2>Publications</h2>
+<ul>
+  <li>Yuang Tu, Runjia Tan, Yujie Yan, <b>Jinghan Hu</b>, Chen Lv. "AnyviewMeter: Adapting Robotic Reward
+    Models with Camera Geometry and Multi-View Attention." arXiv:2609.20106, submitted to ICRA 2027</li>
+  <li><b>Jinghan Hu</b>. "Optimal Control of Agricultural Product Supply Chain Distribution Inventory under
+    E-commerce Model." International Journal of New Developments in Engineering and Society, 8(4):
+    50–61, 2024. DOI: <a href="https://doi.org/10.25236/IJNDES.2024.080407">10.25236/IJNDES.2024.080407</a></li>
+</ul>
+
+<h2>Internship Experience</h2>
+
+<div class="row">
+  <span class="org">Wuhan Hangda Aero Science &amp; Technology Development Co., Ltd.</span>
+  <span class="date">04/2025 – 05/2025</span>
+</div>
+<div class="row"><span class="sub">Assistant Engineer, Electro-mechanical &amp; Avionics Dept.</span><span class="date">Wuhan</span></div>
+<ul>
+  <li><b>Reliability:</b> Performed precision inspection and fault diagnosis on avionics control
+    electronics; contributed to root-cause analysis reports and functional testing after component
+    replacement</li>
+  <li><b>Standardisation:</b> Established a standardised retrieval system for departmental
+    maintenance documentation, improving team efficiency on complex fault cases</li>
+</ul>
+
+<div class="row">
+  <span class="org">Wuhan Rentian Packaging Automation Technology Co., Ltd.</span>
+  <span class="date">03/2024 – 04/2024</span>
+</div>
+<div class="row"><span class="sub">Mechanical Engineer Assistant</span><span class="date">Wuhan</span></div>
+<ul>
+  <li><b>Commissioning:</b> Took part in assembling and commissioning a ZF-15 case sealer and a
+    ZXQZL-100K packaging machine on site, adjusting the assembly process from test feedback; assisted
+    with component selection</li>
+</ul>
+
+<h2>Core Technical Skills</h2>
+<ul>
+  <li><b>Control &amp; estimation:</b> Nonlinear MPC, moving-horizon estimation, L1 adaptive
+    augmentation, convex MPC, whole-body control, ESKF / Kalman filtering, LQR</li>
+  <li><b>Solvers &amp; frameworks:</b> acados, CasADi + IPOPT, Pinocchio</li>
+  <li><b>Learning:</b> PPO, residual RL, world-model policy optimisation (SuperMimic), domain
+    randomisation and delay modelling, PyTorch, ONNX deployment</li>
+  <li><b>Robotics &amp; simulation:</b> ROS 2, PX4 SITL / MAVROS, Gazebo gz-sim (custom plugins),
+    Isaac Lab, MuJoCo, MATLAB, SolidWorks</li>
+  <li><b>Programming &amp; tools:</b> Python, C/C++, Shell, Git, LaTeX</li>
+  <li><b>Languages:</b> Native Chinese; English (IELTS 6.5, CET-6 505)</li>
+</ul>
+
+</body>
+</html>
