@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>胡靖涵 简历</title>
+<style>
+  :root { --ink:#1a1a18; --soft:#44443e; --dim:#6d6d64; --rule:#c9c9c1; --head:#1F3D7A; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto; max-width: 800px; padding: 2.4rem 1.6rem 3rem;
+    background: #fff; color: var(--ink);
+    font: 10.6pt/1.5 "Calibri", -apple-system, "Segoe UI", "PingFang SC", sans-serif;
+  }
+  a { color: #1F5CA8; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .name { text-align: center; font-size: 21pt; font-weight: 700; color: var(--head); margin: 0; letter-spacing: .01em; }
+  .contact { text-align: center; font-size: 9.5pt; color: #1F5CA8; margin: .3rem 0 1.3rem; }
+  .contact span { margin: 0 .55rem; }
+
+  h2 {
+    font-size: 12pt; font-weight: 700; color: var(--head);
+    border-bottom: 1px solid var(--head);
+    margin: 1.25rem 0 .5rem; padding-bottom: .12rem;
+  }
+
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .org  { font-weight: 700; }
+  .date { font-size: 9.5pt; color: var(--soft); white-space: nowrap; }
+  .sub  { color: var(--soft); }
+
+  ul { margin: .25rem 0 .5rem; padding-left: 1.05rem; }
+  li { margin-bottom: .22rem; color: var(--soft); }
+  li::marker { color: var(--dim); }
+  li b { color: var(--ink); }
+
+  .print-hint {
+    max-width: 800px; margin: 0 auto 1rem; padding: .55rem .8rem;
+    background: #f4f6fb; border: 1px solid #d6ddef; border-radius: 6px;
+    font-size: 9.5pt; color: #40506e; text-align: center;
+  }
+
+  @media print {
+    @page { size: A4; margin: 13mm 14mm; }
+    body { padding: 0; max-width: none; font-size: 9.9pt; }
+    .print-hint { display: none; }
+    h2 { break-after: avoid; }
+    li, .row { break-inside: avoid; } .row { break-after: avoid; }
+  }
+</style>
+<link href="https://yoyohu18.github.io/cv.html" hreflang="en" rel="alternate"/>
+<link href="https://yoyohu18.github.io/cv-zh.html" hreflang="zh-CN" rel="alternate"/>
+</head>
+<body>
+<p class="print-hint">打印本页（Ctrl + P → 另存为 PDF）即可得到 PDF 版。 <a href="zh.html">← 返回主页</a> · <a href="cv.html" lang="en">English</a></p>
+<h1 class="name">胡靖涵</h1>
+<p class="contact">
+<span><a href="mailto:JINGHAN002@e.ntu.edu.sg">JINGHAN002@e.ntu.edu.sg</a></span>|
+  <span><a href="https://github.com/yoyohu18">github.com/yoyohu18</a></span>|
+  <span>新加坡</span>
+</p>
+<h2>教育背景</h2>
+<div class="row">
+<span class="org">南洋理工大学（NTU）</span>
+<span class="date">2025.08 – 2027.06（预计）</span>
+</div>
+<div class="row"><span class="sub">机械工程硕士，机器人研究中心（RRC）</span><span class="date">新加坡</span></div>
+<ul>
+<li>GPA：4.2/5.0</li>
+<li>论文题目：Nonlinear Model Predictive Control of Quadrotors under Abrupt Payload Changes with Reduced Moving-Horizon Mass Estimation（导师：Erkan Kayacan）</li>
+</ul>
+<div class="row">
+<span class="org">华中农业大学</span>
+<span class="date">2020.09 – 2024.06</span>
+</div>
+<div class="row"><span class="sub">机械电子工程工学学士、市场营销管理学学士（双学位）</span><span class="date">武汉</span></div>
+<ul>
+<li>GPA：机械电子工程 3.40/4.0，市场营销 3.55/4.0；专业排名前 20%</li>
+<li>荣誉：2023 年校级三好学生</li>
+</ul>
+<h2>科研项目</h2>
+<div class="row">
+<span class="org">硕士论文：未知载荷下的四旋翼抓取与释放（降阶 MHE + NMPC）</span>
+<span class="date">2025.08 – 至今</span>
+</div>
+<ul>
+<li><b>降阶估计器：</b>滚动时域估计器只用电机转速和里程计，通过平动通道辨识载荷质量；转动惯量由上一步质量估计算出，不在窗口内估计（早期耦合设计出现偏差并发散）</li>
+<li><b>控制器：</b>acados NMPC（单次求解约 5 ms）用 MHE 估计值更新平动模型，加入 L1 自适应残差力，向 PX4 角速度环输出总推力和机体角速度</li>
+<li><b>释放流程：</b>估计结果确认释放后才切回空载模型；PX4 SITL + Gazebo 共 120 次飞行，118 次有效飞行全部完成，47 次夹爪延迟释放中没有一次提前切换</li>
+<li><b>用证据说话：</b>24 次三组消融实验排除阈值混淆；CEM 学习权重会使闭环失稳，事件触发权重调度影响很小，两者均未列为贡献</li>
+<li><b>仿真与工程：</b>搭建 ROS 2 + PX4 SITL + Gazebo 环境，编写 C++ gz-sim 变质量插件和 DetachableJoint 磁吸夹爪；记录 Gazebo 惯量更新 bug（gz-sim #2733）；Holybro X500 v2 实机工作进行中</li>
+</ul>
+<div class="row">
+<span class="org">Go2 运动控制栈：MPC + WBC 与残差强化学习</span>
+<span class="date">2026.08 – 至今</span>
+</div>
+<ul>
+<li><b>基于模型的控制栈：</b>Pinocchio 浮动基动力学经数值和能量测试校验；凸 MPC 在摩擦锥和法向力约束下以 50 Hz 优化 10 步接触力（单次求解 2.24 ms）；WBC 跟踪接触力并为 1 kHz 控制环输出关节力矩，已在 MuJoCo 中闭环</li>
+<li><b>残差强化学习：</b>在 Isaac Lab 中用 PPO 学习解析步态上的关节角残差；与条件一致的纯强化学习基线相比，速度 RMS 0.189 → 0.162 m/s，运输成本 0.664 → 0.457，回报达到 30 的迭代次数 287 → 125。代码：<a href="https://github.com/yoyohu18/quadruped_control">github.com/yoyohu18/quadruped_control</a></li>
+</ul>
+<div class="row">
+<span class="org">Go2 犬类动作模仿与仿真到实机（SuperMimic）</span>
+<span class="date">2026.10 – 至今</span>
+</div>
+<ul>
+<li><b>分工：</b>基于开源框架 trackerlab-supermimic 和 Kine2Go 犬类动捕数据；本人负责奖励设计、问题诊断、延迟建模、跨仿真器评测和部署代码</li>
+<li><b>奖励与诊断：</b>修复对小腿梯度为零的奖励（后脚滑移 8.36 → 2.15 m；PPO 对照确认问题在奖励而非算法；52 次鲁棒性测试无摔倒）；修复回放缓冲区 bug（侧向误差降至 0.57 倍）；查明 Isaac 与 MuJoCo 的差距源于 5 ms 物理步长未收敛</li>
+<li><b>延迟与部署：</b>把延迟加入世界模型输入，5 个种子在 0–15 ms 延迟下全部通过 MuJoCo 验收；编写带看门狗的 500 Hz C++ 控制器（ONNX 误差 1.9e-6，推理 1.2 ms）；临时策略已在真实 Go2 上试跑完整动作。代码：<a href="https://github.com/yoyohu18/Supermimic-sim2real">github.com/yoyohu18/Supermimic-sim2real</a></li>
+</ul>
+<div class="row">
+<span class="org">Go2 足端垂直力估计</span>
+<span class="date">2026.08 – 至今</span>
+</div>
+<ul>
+<li>在 0.4 s 窗口上对比岭回归、MLP、LSTM、GRU、TCN、Transformer 和 k-NN，各跑三个种子，整段录制留出验证；TCN 验证 MSE 0.0043 ± 0.0004（R² = 0.69），30-NN 为 0.0095；发现冲击峰值被低估约 26%。代码：<a href="https://github.com/yoyohu18/force-estimation">github.com/yoyohu18/force-estimation</a></li>
+</ul>
+<h2>论文</h2>
+<ul>
+<li>Yuang Tu, Runjia Tan, Yujie Yan, <b>Jinghan Hu</b>, Chen Lv. "AnyviewMeter: Adapting Robotic Reward Models with Camera Geometry and Multi-View Attention." arXiv:2609.20106，已投稿 ICRA 2027</li>
+<li><b>Jinghan Hu</b>. "Optimal Control of Agricultural Product Supply Chain Distribution Inventory under
+    E-commerce Model." International Journal of New Developments in Engineering and Society, 8(4):
+    50–61, 2024. DOI: <a href="https://doi.org/10.25236/IJNDES.2024.080407">10.25236/IJNDES.2024.080407</a></li>
+</ul>
+<h2>实习经历</h2>
+<div class="row">
+<span class="org">武汉航达航空科技发展有限公司</span>
+<span class="date">2025.04 – 2025.05</span>
+</div>
+<div class="row"><span class="sub">工程师助理，机电航电部</span><span class="date">武汉</span></div>
+<ul>
+<li><b>测试与排故：</b>对飞机发电机系统、APU 控制模块和应急定位发射机（ELT）进行功能测试、故障排查和数据记录</li>
+<li><b>部件维修：</b>拆卸和焊接元器件、更换继电器、做绝缘处理；协助维修航空照明设备、测试无线电磁指示器（RMI）</li>
+<li><b>技术文档：</b>查阅英文部件维修手册（CMM），涉及 ESD 防护和航空维修规范；整理航空电池存储要求和维护笔记</li>
+</ul>
+<div class="row">
+<span class="org">武汉人天包装自动化技术有限公司</span>
+<span class="date">2024.03 – 2024.04</span>
+</div>
+<div class="row"><span class="sub">机械工程师助理</span><span class="date">武汉</span></div>
+<ul>
+<li><b>装配调试：</b>在现场参与 ZF-15 封箱机和 ZXQZL-100K 包装机的装配与调试，根据测试反馈调整装配工艺；协助元件选型</li>
+</ul>
+<h2>专业技能</h2>
+<ul>
+<li><b>控制与估计：</b>非线性 MPC、滚动时域估计、L1 自适应增强、凸 MPC、全身控制、ESKF / 卡尔曼滤波、LQR</li>
+<li><b>求解器与框架：</b>acados、CasADi + IPOPT、Pinocchio</li>
+<li><b>机器学习：</b>PPO、残差强化学习、世界模型策略优化（SuperMimic）、域随机化与延迟建模、PyTorch、ONNX 部署</li>
+<li><b>机器人与仿真：</b>ROS 2、PX4 SITL / MAVROS、Gazebo gz-sim（自定义插件）、Isaac Lab、MuJoCo、MATLAB、SolidWorks</li>
+<li><b>编程与工具：</b>Python、C/C++、Shell、Git、LaTeX</li>
+<li><b>语言：</b>中文（母语）；英语（雅思 6.5，六级 505）</li>
+</ul>
+</body>
+</html>

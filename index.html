@@ -10,6 +10,8 @@
 <meta property="og:type" content="profile">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🛸</text></svg>">
+<link rel="alternate" hreflang="en" href="https://yoyohu18.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://yoyohu18.github.io/zh.html">
 </head>
 <body>
 
@@ -27,6 +29,7 @@
       <a href="#skills">Skills</a>
       <a href="cv.html">CV</a>
     </nav>
+    <a class="lang" href="zh.html" hreflang="zh-CN" lang="zh-CN">中文</a>
   </div>
 </header>
 
@@ -397,6 +400,12 @@
     map.get(e.target.id)?.classList.toggle('active', e.isIntersecting)),
     { rootMargin: '-45% 0px -50% 0px' });
   map.forEach((_, id) => { const el = document.getElementById(id); if (el) obs.observe(el); });
+
+  // Language switch: stay on the section being read.
+  document.querySelector('.lang').addEventListener('click', e => {
+    const here = document.querySelector('.nav nav a.active');
+    if (here) e.currentTarget.href = e.currentTarget.getAttribute('href').split('#')[0] + here.getAttribute('href');
+  });
 
   // Payload demo: a toy model, for illustration only.
   (() => {

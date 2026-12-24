@@ -51,6 +51,15 @@ h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
 .nav nav a { padding: 1rem 0 .85rem; border-bottom: 3px solid transparent; }
 .nav nav a.active { color: var(--text); border-bottom-color: var(--accent); }
 
+.nav .lang { flex: none; margin-left: -.25rem; padding: .3rem .7rem; border: 1px solid var(--base); border-radius: 4px; color: var(--text); font-size: .94rem; font-weight: 600; line-height: 1.3; }
+.nav .lang:hover { border-color: var(--accent); }
+
+/* Chinese page: no tightened tracking, looser lines */
+:lang(zh-CN) body { line-height: 1.75; }
+:lang(zh-CN) :is(h1, h2, h3, .lede):not([lang]) { letter-spacing: 0; }
+:lang(zh-CN) em:not([lang]) { font-style: normal; }
+:lang(zh-CN) h1 .cn { letter-spacing: 0; }
+
 /* Hero */
 .hero { display: grid; grid-template-columns: 1fr 1.08fr; gap: 3.5rem; align-items: center; padding: 3.5rem 0 4.5rem; }
 .who { display: flex; align-items: center; gap: 1.5rem; }
