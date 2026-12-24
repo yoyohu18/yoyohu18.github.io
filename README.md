@@ -45,7 +45,7 @@
 - **配色**：`style.css` 顶部的 `--accent`（链接、估计值、结果）和 `--load`（只用于载荷），
   深色模式在 `@media (prefers-color-scheme: dark)` 里。
 - **项目图和视频**：放在每个项目的 `<div class="figs">` 里。图是内嵌 SVG，颜色跟随 `style.css`；
-  视频和封面在 `media/`（已去掉声音和拍摄信息）。`go2-real` 是实机，`go2-mpc-push` 是 MuJoCo 仿真。
+  视频和封面在 `media/`（已去掉声音和拍摄信息）。`go2-real` 是实机，`go2-mpc-push` 是 MuJoCo 仿真。`quadrotor-grasp` 是 Gazebo 仿真，剪自 demo_20261111_190446。
 - **首屏演示**：`index.html` 底部脚本，是示意动画，不是真实飞行数据。
 - 主页深浅色跟随访客系统设置；`cv.html` 固定浅色，因为它要能打印。
 
