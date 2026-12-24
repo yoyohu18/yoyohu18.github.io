@@ -1,4 +1,4 @@
-# yoyohu817-crypto.github.io
+# yoyohu18.github.io
 
 个人主页，纯静态，无构建步骤。改完直接 push 就上线。
 
@@ -10,6 +10,7 @@
 | `cv.html` | 在线版简历（公开版，**不含手机号**） |
 | `cv.pdf` | 由 `cv.html` 打印生成，两份内容必须保持一致 |
 | `style.css` | 主页样式；顶部 `:root` 里改配色，`--accent` 是主色调 |
+| `fonts/` | 主页字体 Archivo（自带，不依赖外网；许可见 `OFL.txt`） |
 | `profile.jpg` | 头像，800×800。要换就用同名的正方形照片（≥600×600）覆盖；文件缺失时页面会退回显示 "JH" 字母块 |
 
 内容源自 `桌面/简历整理/01_我的简历_2026/CV_HU_JINGHAN_EN.docx`。
@@ -38,11 +39,12 @@
 
 ## 常改的地方
 
-- **加项目**：复制 `index.html` 里任意一个 `<article class="entry">` 块，改内容。
-- **加分节**：复制一整个 `<section>`，编号 `<span class="num">06</span>`，
-  再把 `<nav>` 里加一条对应的 `<a href="#新id">`。
-- **配色**：`style.css` 的 `--accent`（浅色模式）和 `@media (prefers-color-scheme: dark)`
-  里的 `--accent`（深色模式）。现在是砖橙色。
+- **加项目**：复制 `index.html` 里任意一个 `<article class="project">` 块。右侧 `.results` 放关键结果，
+  条形图的长度由 `--v` 控制（新值 ÷ 基线值）；细节写进 `<details>`。
+- **加分节**：复制一整个 `<section class="sec">`，再在 `<nav>` 里加一条对应的 `<a href="#新id">`。
+- **配色**：`style.css` 顶部的 `--accent`（链接、估计值、结果）和 `--load`（只用于载荷），
+  深色模式在 `@media (prefers-color-scheme: dark)` 里。
+- **首屏演示**：`index.html` 底部脚本，是示意动画，不是真实飞行数据。
 - 主页深浅色跟随访客系统设置；`cv.html` 固定浅色，因为它要能打印。
 
 ## 上线（GitHub Pages）
